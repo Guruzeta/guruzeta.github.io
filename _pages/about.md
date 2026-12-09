@@ -227,7 +227,7 @@ redirect_from:
   <ul class="home-news">
     <li>
       <span class="when">Dec 2026</span>
-      <span class="what">Attended the <a href="https://www.simonsfoundation.org/event/simons-collaboration-on-wave-turbulence-annual-meeting-2026/">Simons Collaboration on Wave Turbulence Annual Meeting</a> (Nov 30 – Dec 4) at the Courant Institute and the Simons Foundation, New York City. Really enjoyed all the talks at this final, concluding meeting of the Simons Foundation's collaboration on wave turbulence.</span>
+      <span class="what">Attended the week-long final meeting of the <a href="https://www.simonsfoundation.org/event/simons-collaboration-on-wave-turbulence-annual-meeting-2026/">Simons Collaboration on Wave Turbulence</a> in New York City (Nov 30 – Dec 4): a Courant Institute workshop on Grand Street, followed by the Annual Meeting at the Simons Foundation on Dec 3–4. Really enjoyed all the talks at this concluding event of the Simons Foundation's collaboration on wave turbulence.</span>
     </li>
     <li>
       <span class="when">Sep 2026</span>
