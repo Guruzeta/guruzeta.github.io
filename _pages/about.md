@@ -226,6 +226,10 @@ redirect_from:
   <h2>News</h2>
   <ul class="home-news">
     <li>
+      <span class="when">Dec 2026</span>
+      <span class="what">Attended the <a href="https://www.simonsfoundation.org/event/simons-collaboration-on-wave-turbulence-annual-meeting-2026/">Simons Collaboration on Wave Turbulence Annual Meeting</a> (Nov 30 – Dec 4) at the Courant Institute and the Simons Foundation, New York City. Really enjoyed all the talks at this final, concluding meeting of the Simons Foundation's collaboration on wave turbulence.</span>
+    </li>
+    <li>
       <span class="when">Sep 2026</span>
       <span class="what">Invited talk on the laminar–turbulent transition with body forces at the <a href="{{ '/talks/2026-09-18-talk-7' | relative_url }}">workshop on Turbulence in Different Media</a> at the Simons Center for Geometry and Physics, Stony Brook (<a href="https://scgp.stonybrook.edu/video_portal/video.php?id=7842">video</a>).</span>
     </li>
