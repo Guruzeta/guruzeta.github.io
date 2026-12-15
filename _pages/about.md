@@ -2,6 +2,7 @@
 layout: site
 permalink: /
 title: "Guru Kalyan Jayasingh"
+seo_title: "Guru Kalyan Jayasingh — Statistical Physics, Turbulence & Machine Learning"
 excerpt: "I’m a fifth-year physics PhD student at UC San Diego. I study turbulence and the stability of neural networks using statistical mechanics."
 portfolio: true
 illustrations: true
