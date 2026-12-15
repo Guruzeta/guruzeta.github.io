@@ -1,0 +1,33 @@
+{% assign research = site.publications | sort: "order" %}
+<ul class="work-list">
+  {% for work in research %}
+    {% case work.order %}
+      {% when 1 %}
+        {% unless include.with_feature %}{% continue %}{% endunless %}
+        {% assign heading = "Tricritical directed percolation in pipe flow" %}
+        {% assign summary = "Body forces can change a continuous transition to turbulence into a discontinuous one." %}
+        {% assign status = "PRL · 2025" %}
+      {% when 2 %}
+        {% assign heading = "Turbulence in stratified flows" %}
+        {% assign summary = "Does stable stratification simply shift the onset of turbulence, or does it also change how the turbulent fraction grows near the threshold?" %}
+        {% assign status = "In preparation" %}
+      {% when 3 %}
+        {% assign heading = "May’s complexity–stability hypothesis in neural networks" %}
+        {% assign summary = "I compare the spectra of trained and random networks to look for stabilizing structure." %}
+        {% assign status = "In preparation" %}
+      {% when 4 %}
+        {% assign heading = "The transition from puffs to slugs" %}
+        {% assign summary = "I use a stochastic model of energy exchange to study how a localized patch of turbulence spreads." %}
+        {% assign status = "Ongoing" %}
+      {% else %}
+        {% continue %}
+    {% endcase %}
+  <li>
+    <a href="{% if work.section_id %}{{ '/publications/' | relative_url }}#{{ work.section_id }}{% else %}{{ work.url | relative_url }}{% endif %}">
+      <div><h3>{{ heading }}</h3><p>{{ summary }}</p></div>
+      <span class="work-meta">{{ status }}</span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,18 @@
+---
+layout: site
+---
+<article class="portfolio story">
+  <a href="{{ '/projects/' | relative_url }}">← All projects</a>
+  <header>
+    <span class="work-meta">{{ page.topic }}</span>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.excerpt }}</p>
+  </header>
+  <canvas class="story-art" data-art="{{ page.illustration }}" aria-hidden="true"></canvas>
+  <div class="v3-prose">{{ content }}</div>
+  <div class="work-links">
+    {% if page.code %}<a href="{{ page.code }}">Code on GitHub ↗</a>{% endif %}
+    <a href="{{ '/files/Guru_Jayasingh_Resume.pdf' | relative_url }}">Résumé ↗</a>
+    <a href="{{ '/projects/' | relative_url }}">All projects →</a>
+  </div>
+</article>

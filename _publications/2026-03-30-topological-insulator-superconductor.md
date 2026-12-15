@@ -2,6 +2,13 @@
 title: "Inverse proximity effects of a topological insulator on a superconductor in one-dimensional heterostructures"
 collection: publications
 order: 5
+section_id: superconductivity
+question: How does a topological insulator affect a neighboring superconductor?
+overview: |
+  When a superconductor touches a topological insulator, superconducting order can extend into the insulator. My master’s research at IIT Bombay looked at what happens on the other side of that interface.
+
+  We use quasiclassical Green’s functions to study how states localized at the interface affect the temperature and magnetic field at which the material loses superconductivity.
+collaborators: S. Chakraborty and H. Pal
 permalink: /publication/2026-03-30-topological-insulator-superconductor
 excerpt: 'Superconductor–topological insulator heterostructures are a leading route to engineered topological superconductivity, but the back-action of the topological insulator on the superconductor is far less understood than the forward proximity effect. This work asks how topological bound states at the interface modify superconducting order in the quasi-one-dimensional limit.'
 date: 2026-03-30

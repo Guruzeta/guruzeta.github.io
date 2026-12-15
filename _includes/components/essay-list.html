@@ -1,0 +1,20 @@
+{% assign essays = site.posts | where: "layout", "essay" %}
+{% if essays.size == 0 %}
+<p class="writing-placeholder">To be added.</p>
+{% else %}
+{% assign count = include.limit | default: essays.size %}
+<ul class="work-list">
+  {% for essay in essays limit:count %}
+  <li>
+    <a href="{{ essay.url | relative_url }}">
+      <div><h3>{{ essay.title }}</h3><p>{{ essay.excerpt }}</p></div>
+      <span class="work-meta">{% if essay.published == false %}Draft · {% endif %}Interactive essay</span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% if include.archive %}
+<div class="work-links"><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS ↗</a></div>
+{% endif %}
+{% endif %}

@@ -1,10 +1,10 @@
 <aside class="rail" id="site-rail" aria-label="Primary navigation">
   <a class="rail-portrait" href="{{ '/' | relative_url }}">
-    <img src="{{ '/images/profile_site.jpg' | relative_url }}" alt="Guru Kalyan Jayasingh">
+    <img src="{{ '/images/profile_rail.jpg' | relative_url }}" alt="Guru Kalyan Jayasingh" width="176" height="176">
   </a>
   <a class="rail-brand" href="{{ '/' | relative_url }}">
     Guru Kalyan Jayasingh
-    <small>4th-Year Physics PhD</small>
+    <small>5th-Year Physics PhD</small>
   </a>
   <nav class="rail-nav">
     <a href="{{ '/' | relative_url }}" {% if page.url == "/" %}class="active"{% endif %}>
@@ -23,11 +23,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a2 2 0 0 0 2 2h2l4 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>
       Talks
     </a>
-    <a href="{{ '/blog/' | relative_url }}" {% if page.url == "/blog/" %}class="active"{% endif %}>
+    <a href="{{ '/blog/' | relative_url }}" {% if page.url == "/blog/" or page.layout == "essay" %}class="active"{% endif %}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h10"/></svg>
       Blog
     </a>
-    <a href="{{ '/technical-notes/' | relative_url }}" {% if page.url == "/technical-notes/" or page.collection == "posts" %}class="active"{% endif %}>
+    <a href="{{ '/technical-notes/' | relative_url }}" {% if page.url == "/technical-notes/" or page.layout != "essay" and page.collection == "posts" %}class="active"{% endif %}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v4h4"/><path d="M8 12h8M8 16h8"/></svg>
       Technical Notes
     </a>
@@ -68,6 +68,9 @@
   <svg class="rail-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   <svg class="rail-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
 </button>
+<header class="mobile-brand">
+  <a href="{{ '/' | relative_url }}">Guru Kalyan Jayasingh</a>
+</header>
 
 <script>
   (function(){
@@ -78,6 +81,7 @@
 
     var lastFocused = null;
     var mobileQuery = window.matchMedia('(max-width: 920px)');
+    rail.inert = mobileQuery.matches;
 
     function focusableItems() {
       return Array.prototype.slice.call(rail.querySelectorAll('a[href], button:not([disabled])')).concat(btn);
@@ -85,6 +89,7 @@
 
     function setOpen(open, restoreFocus) {
       open = !!open && mobileQuery.matches;
+      rail.inert = mobileQuery.matches && !open;
       rail.classList.toggle('open', open);
       backdrop.classList.toggle('open', open);
       document.body.classList.toggle('nav-open', open);
@@ -94,8 +99,11 @@
 
       if (open) {
         lastFocused = document.activeElement;
+        rail.scrollTop = 0;
         var first = rail.querySelector('a[href], button:not([disabled])');
-        if (first) window.requestAnimationFrame(function(){ first.focus(); });
+        if (first) window.requestAnimationFrame(function(){
+          if (rail.classList.contains('open')) first.focus({ preventScroll: true });
+        });
       } else if (restoreFocus && lastFocused) {
         btn.focus();
       }

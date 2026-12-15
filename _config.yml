@@ -147,6 +147,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - TODO.md
   - node_modules
   - tmp
   - vendor

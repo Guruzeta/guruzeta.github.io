@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /lab/
+sitemap: false
+---
+{% assign experiment = site.posts | where: "url", "/blog/turbulence-in-a-pipe/" | first %}
+{% assign target = experiment.url | default: "/publication/2026-05-19-puff-slug-transition" | relative_url %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url={{ target }}">
+    <link rel="canonical" href="{{ target | absolute_url }}">
+    <title>Turbulence in pipe flow</title>
+  </head>
+  <body><a href="{{ target }}">Turbulence in pipe flow →</a></body>
+</html>

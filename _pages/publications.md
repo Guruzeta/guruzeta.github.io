@@ -1,40 +1,45 @@
 ---
-layout: archive
-title: "Research"
-subtitle: "Published work, preprints, and projects-in-progress on statistical mechanics, turbulence, and complexity-stability."
-eyebrow: "Publications"
+layout: site
+title: Research
+excerpt: "I study how local interactions shape the behavior of a whole system, from turbulent flows to trained neural networks."
 permalink: /publications/
-author_profile: false
+portfolio: true
 ---
 
-{% comment %} Display order is set by the `order` front-matter field on each publication {% endcomment %}
-{% assign ordered = site.publications | sort: "order" %}
+<article class="portfolio research-index">
+  <header>
+    <div class="v3-page-eyebrow">Research</div>
+    <h1>Statistical mechanics across scales</h1>
+    <p>{{ page.excerpt }}</p>
+  </header>
 
-<ul class="v3-list">
-{% for post in ordered %}
-  <li>
-    <div class="v3-meta">
-      {% if post.venue %}{{ post.venue }}{% endif %}{% if post.date %} · {{ post.date | date: "%Y" }}{% endif %}
+  {% assign ordered = site.publications | sort: "order" %}
+  {% for work in ordered %}
+  <section class="research-entry" id="{{ work.section_id | default: work.slug }}">
+    {% if work.paperurl %}
+    <div class="work-meta">{{ work.venue }} · {{ work.date | date: "%Y" }}</div>
+    <h2><a href="{{ work.url | relative_url }}">{{ work.title }}</a></h2>
+    {% if work.authors %}<p>{{ work.authors }}</p>{% endif %}
+    <div class="work-links">
+      <a href="{{ work.url | relative_url }}">Explore the result →</a>
+      <a href="{{ work.paperurl }}">Paper ↗</a>
+      {% if work.coverage %}<a href="{{ work.coverage }}">UC San Diego News ↗</a>{% endif %}
     </div>
-    <div class="v3-title">
-      <a href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
+    {% else %}
+    <h2><a href="{{ work.url | relative_url }}">{{ work.question | default: work.title }}</a></h2>
+    <div class="v3-prose">{{ work.overview | default: work.excerpt | markdownify }}</div>
+    <div class="work-links">
+      <span class="work-meta">{{ work.venue }}</span>
+      {% if work.collaborators %}<span>With {{ work.collaborators }}</span>{% endif %}
+      <a href="{{ work.url | relative_url }}" aria-label="Project details for {{ work.title | escape }}">Project details →</a>
     </div>
-    {% if post.excerpt %}
-      <div class="v3-blurb">{{ post.excerpt | markdownify | strip_html | strip_newlines }}</div>
     {% endif %}
-    <div class="v3-actions">
-      <a href="{{ post.url | relative_url }}">Details</a>
-      {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}
+  </section>
+  {% endfor %}
 
-      {% comment %} per-paper extras {% endcomment %}
-      {% if post.url contains "tricritical-dp-body-force" %}
-        <a href="https://today.ucsd.edu/story/turbulence-with-a-twist">UCSD News</a>
-      {% endif %}
-    </div>
-  </li>
-{% endfor %}
-</ul>
-
-<p style="margin-top:32px; color:var(--muted); font-size:15px;">
-For collaboration or reprint requests, email <a href="mailto:gjayasingh@ucsd.edu">gjayasingh@ucsd.edu</a>.
-</p>
+  <div class="work-links">
+    <a href="{{ '/#selected-research' | relative_url }}">← Selected research</a>
+    <a href="{{ '/talks/' | relative_url }}">Talks →</a>
+    <a href="mailto:gjayasingh@ucsd.edu">gjayasingh@ucsd.edu</a>
+  </div>
+</article>

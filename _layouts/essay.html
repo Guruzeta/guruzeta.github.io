@@ -1,0 +1,19 @@
+---
+layout: site
+---
+<article class="portfolio story">
+  <a href="{{ '/blog/' | relative_url }}">← Blog</a>
+  <header>
+    <div class="work-meta">{% if page.published == false %}Draft · {% endif %}Interactive essay · {{ page.subject }}</div>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.lead }}</p>
+  </header>
+  <div class="v3-prose">{{ content }}</div>
+  <div class="work-links">
+    <a href="{{ '/blog/' | relative_url }}">All writing &amp; experiments →</a>
+    <a href="{{ '/technical-notes/' | relative_url }}">Technical notes →</a>
+  </div>
+</article>
+{% for file in page.scripts %}
+  <script defer src="{{ file | prepend: '/assets/js/' | append: '.js' | relative_url }}"></script>
+{% endfor %}

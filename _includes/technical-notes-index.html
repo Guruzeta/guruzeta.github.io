@@ -1,7 +1,8 @@
-{% assign featured_posts = site.posts | where: "featured", true %}
+{% assign notes = site.posts | where_exp: "item", "item.layout != 'essay'" %}
+{% assign featured_posts = notes | where: "featured", true %}
 {% assign featured_post = featured_posts | first %}
 
-{% if site.posts.size == 0 %}
+{% if notes.size == 0 %}
   <p style="color:var(--muted);">No technical notes yet.</p>
 {% else %}
   {% if featured_post %}
@@ -32,7 +33,7 @@
       <h2 class="blog-section-label" id="technical-notes-heading">All technical notes</h2>
     </div>
     <ul class="v3-list blog-entry-list">
-    {% for post in site.posts %}
+    {% for post in notes %}
       {% unless featured_post and post.url == featured_post.url %}
       <li>
         <a class="blog-entry-card" href="{% if post.external_url %}{{ post.external_url }}{% else %}{{ post.url | relative_url }}{% endif %}"{% if post.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>

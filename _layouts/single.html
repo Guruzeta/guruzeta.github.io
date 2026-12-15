@@ -2,6 +2,11 @@
 layout: site
 ---
 <div class="v3-wrap narrow">
+  {% case page.collection %}
+    {% when 'publications' %}<a class="back-link" href="{{ '/publications/' | relative_url }}">← All research</a>
+    {% when 'posts' %}<a class="back-link" href="{{ '/technical-notes/' | relative_url }}">← Technical notes</a>
+    {% when 'teaching' %}<a class="back-link" href="{{ '/teaching/' | relative_url }}">← Teaching</a>
+  {% endcase %}
   {% if page.title %}
   <div class="v3-page-head">
     {% if page.collection == 'publications' %}
@@ -20,12 +25,16 @@ layout: site
       <p class="v3-page-eyebrow">{{ page.eyebrow }}</p>
     {% endif %}
     <h1 class="v3-page-title">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
-    {% if page.excerpt %}<p class="v3-page-sub">{{ page.excerpt | markdownify | strip_html | strip_newlines }}</p>{% endif %}
+    {% if page.excerpt %}
+      {% assign summary = page.excerpt | markdownify | strip_html | strip_newlines | strip %}
+      {% assign body_text = content | strip_html | strip_newlines %}
+      {% unless body_text contains summary %}<p class="v3-page-sub">{{ summary }}</p>{% endunless %}
+    {% endif %}
   </div>
   {% endif %}
 
   {% if page.citation %}
-    <p style="font-size:13px; color:var(--muted); margin:-12px 0 28px;">
+    <p class="v3-citation">
       <strong>Citation:</strong> {{ page.citation }}{% if page.paperurl %} <a href="{{ page.paperurl }}">{{ page.paperurl }}</a>{% endif %}
     </p>
   {% endif %}

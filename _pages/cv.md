@@ -5,10 +5,10 @@ title: "Academic CV"
 sitemap: true
 ---
 <style>
-  .cv2-wrap { margin:0; padding:0 0 72px; font-family:'Inter', sans-serif; color:var(--ink); }
+  .cv2-wrap { color:var(--ink); }
 
   .cv2-head { margin-bottom:8px; }
-  .cv2-head h1 { font-family:'Source Serif 4', serif; font-size:40px; font-weight:600; margin:0 0 8px; letter-spacing:0; }
+  .cv2-head h1 { font:600 var(--title-size)/1.12 'Source Serif 4', serif; margin:0 0 14px; letter-spacing:-.015em; }
   .cv2-head .sub { color:var(--muted); font-size:16px; margin:0 0 4px; line-height:1.6; }
   .cv2-head .sub a { color:var(--accent); text-decoration:none; }
   .cv2-head .sub a:hover { text-decoration:underline; }
@@ -31,7 +31,7 @@ sitemap: true
   .cv2-toc a:hover { color:var(--ink); }
 
   .cv2-main section { padding:34px 0; border-bottom:1px solid var(--rule); scroll-margin-top:24px; }
-  .cv2-main section:last-of-type { border-bottom:0; }
+  .cv2-main section:last-of-type { border-bottom:0; padding-bottom:0; }
   .cv2-main h2 {
     font-family:'JetBrains Mono', monospace; font-size:12px; font-weight:500;
     letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin:0 0 18px;
@@ -68,8 +68,7 @@ sitemap: true
     background:#fff; border:1px solid var(--rule); padding:4px;
   }
 
-  @media (max-width:640px){
-    .cv2-head h1 { font-size:32px; }
+  @container (max-width:620px){
     .cv2-main [data-role] header { flex-direction:column; gap:2px; }
     .cv2-main .cv-edu { grid-template-columns:36px 1fr; gap:12px; }
     .cv2-main .cv-logo-img { width:36px; height:36px; }

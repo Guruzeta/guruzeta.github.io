@@ -2,6 +2,7 @@
 layout: site
 ---
 <div class="v3-wrap narrow">
+  <a class="back-link" href="{{ '/talks/' | relative_url }}">← All talks</a>
   {% if page.title %}
   <div class="v3-page-head">
     <p class="v3-page-eyebrow">
@@ -10,5 +11,17 @@ layout: site
     <h1 class="v3-page-title">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
   </div>
   {% endif %}
-  <div class="v3-prose">{{ content }}{% if page.slides_url or page.video_url %}<p>{% if page.slides_url %}{% if page.slides_url contains '://' %}{% assign s = page.slides_url %}{% else %}{% assign s = page.slides_url | relative_url %}{% endif %}<a class="v3-btn primary" href="{{ s }}">Slides</a> {% endif %}{% if page.video_url %}<a class="v3-btn" href="{{ page.video_url }}">Video</a>{% endif %}</p>{% endif %}</div>
+  <div class="v3-prose">{{ content }}</div>
+  {% assign video = page.video_url %}
+  {% if video and content contains video %}{% assign video = nil %}{% endif %}
+  {% if page.slides_url or video %}
+  <div class="v3-cta">
+    {% if page.slides_url %}
+      {% assign slides = page.slides_url %}
+      {% unless slides contains '://' %}{% assign slides = slides | relative_url %}{% endunless %}
+      <a class="v3-btn primary" href="{{ slides }}">Slides</a>
+    {% endif %}
+    {% if video %}<a class="v3-btn" href="{{ video }}">Video</a>{% endif %}
+  </div>
+  {% endif %}
 </div>
