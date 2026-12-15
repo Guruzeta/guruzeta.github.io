@@ -2,6 +2,7 @@
 layout: site
 permalink: /cv/
 title: "Academic CV"
+description: "Guru Kalyan Jayasingh’s education, research, publications, talks, and experience in statistical physics and machine learning. Includes a downloadable CV and résumé."
 sitemap: true
 ---
 <style>
